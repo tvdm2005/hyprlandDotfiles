@@ -1,0 +1,7 @@
+hl.on("hyprland.start", function()
+	hl.exec_cmd("hyprpanel")
+	hl.exec_cmd("brightnessctl set 100%")
+	hl.exec_cmd("hyprpaper")
+	hl.exec_cmd("~/.config/hypr/scripts/auto_change_wallpaper.sh")
+	hl.exec_cmd("/usr/lib/hyprpolkitagent/hyprpolkitagent")
+end)

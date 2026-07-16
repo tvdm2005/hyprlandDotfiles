@@ -1,0 +1,7 @@
+require("modules.monitors")
+require("modules.binds")
+require("modules.startup")
+require("modules.env")
+require("modules.style")
+require("modules.windowrules")
+require("modules.input")
