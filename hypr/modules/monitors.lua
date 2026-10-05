@@ -1,7 +1,7 @@
 -- See https://wiki.hypr.land/Configuring/Basics/Monitors/
 
-VerticalMonitor = "DP-7"
-ExternalMonitor = "DP-6"
+VerticalMonitor = "DP-5"
+ExternalMonitor = "DP-4"
 
 hl.monitor({
 	output = "eDP-1",
@@ -29,7 +29,7 @@ hl.monitor({
 	output = "HDMI-A-3",
 	mode = "preferred",
 	position = "auto",
-	scale = 2,
+	scale = 1,
 	mirror = "eDP-1",
 })
 

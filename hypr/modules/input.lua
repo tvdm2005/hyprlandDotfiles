@@ -4,7 +4,7 @@ hl.config({
 		-- dead keys (Dutch)
 		kb_variant = "intl",
 		-- no dead keys (english/programming)
-		--kb_variant = "",
+		--	kb_variant = "",
 		kb_model = "",
 		kb_rules = "",
 		kb_options = "caps:swapescape",
