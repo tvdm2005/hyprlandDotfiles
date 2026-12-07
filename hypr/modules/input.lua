@@ -4,7 +4,7 @@ hl.config({
 		-- dead keys (Dutch)
 		kb_variant = "intl",
 		-- no dead keys (english/programming)
-		--	kb_variant = "",
+		-- kb_variant = "",
 		kb_model = "",
 		kb_rules = "",
 		kb_options = "caps:swapescape",
@@ -30,4 +30,10 @@ hl.gesture({
 hl.device({
 	name = "epic-mouse-v1",
 	sensitivity = -0.5,
+})
+
+-- Sunshine's virtual keyboard: don't swap Esc/Caps, or a remote Esc latches Caps Lock
+hl.device({
+	name = "libvirtualhid-keyboard",
+	kb_options = "",
 })

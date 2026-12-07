@@ -10,6 +10,17 @@ hl.monitor({
 	scale = 1,
 })
 
+-- Virtual monitor for Sunshine (extend to the HP)
+hl.monitor({
+	output = "HEADLESS-2",
+	mode = "1920x1080@60",
+	--	position = "-1920x1080",
+	position = "1920x0",
+	scale = 1.25,
+	transform = 2,
+	--mirror = ExternalMonitor,
+})
+
 hl.monitor({
 	output = ExternalMonitor,
 	mode = "1920x1080@74.97",
@@ -25,12 +36,19 @@ hl.monitor({
 	transform = 1,
 })
 
+-- HDMI mirroring is toggled with SUPER+P (flag file ~/.cache/hypr-mirror-hdmi)
+local hdmiMirrorFile = io.open(os.getenv("HOME") .. "/.cache/hypr-mirror-hdmi", "r")
+local hdmiMirror = hdmiMirrorFile ~= nil
+if hdmiMirrorFile then
+	hdmiMirrorFile:close()
+end
+
 hl.monitor({
 	output = "HDMI-A-3",
-	mode = "preferred",
+	mode = "1920x1080@60",
 	position = "auto",
 	scale = 1,
-	mirror = "eDP-1",
+	mirror = hdmiMirror and "eDP-1" or nil,
 })
 
 hl.monitor({
@@ -44,8 +62,11 @@ hl.monitor({
 	-- disown
 })
 
--- Thuis
-require("modules.monitorsetups.thuis")
+-- laptop only
+--require("modules.monitorsetups.laptoponly")
 
--- anderen
--- require("modules.monitorsetups.anderen")
+-- Thuis
+-- require("modules.monitorsetups.thuis")
+
+--function anderen
+require("modules.monitorsetups.anderen")

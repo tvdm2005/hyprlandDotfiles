@@ -1,0 +1,65 @@
+-- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+
+VerticalMonitor = "DP-5"
+ExternalMonitor = "DP-4"
+
+hl.monitor({
+	output = "eDP-1",
+	mode = "1920x1080@60",
+	position = "0x0",
+	scale = 1,
+})
+
+-- Virtual monitor for Sunshine (extend to the HP)
+hl.monitor({
+	output = "HEADLESS-2",
+	mode = "1920x1080@60",
+	--	position = "-1920x1080",
+	position = "1920x0",
+	scale = 1.25,
+	transform = 2,
+	--mirror = ExternalMonitor,
+})
+
+hl.monitor({
+	output = ExternalMonitor,
+	mode = "1920x1080@74.97",
+	position = "-1920x0",
+	scale = 1,
+})
+
+hl.monitor({
+	output = VerticalMonitor,
+	mode = "1920x1080@60",
+	position = "-3010x-525",
+	scale = 1,
+	transform = 1,
+})
+
+hl.monitor({
+	output = "HDMI-A-3",
+	mode = "preferred",
+	position = "auto",
+	scale = 2,
+	--mirror = "eDP-1",
+})
+
+hl.monitor({
+	output = "",
+	mode = "preferred",
+	position = "auto",
+	scale = "auto",
+	-- mirror = "eDP-1",
+	-- Then for waybar run
+	-- waybar &
+	-- disown
+})
+
+-- laptop only
+--require("modules.monitorsetups.laptoponly")
+
+-- Thuis
+-- require("modules.monitorsetups.thuis")
+
+--function anderen
+require("modules.monitorsetups.anderen")
