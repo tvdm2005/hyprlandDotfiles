@@ -62,11 +62,12 @@ hl.monitor({
 	-- disown
 })
 
--- laptop only
---require("modules.monitorsetups.laptoponly")
-
--- Thuis
--- require("modules.monitorsetups.thuis")
-
---function anderen
-require("modules.monitorsetups.anderen")
+-- Workspace rules per setup, toggled with SUPER+SHIFT+P (flag file ~/.cache/hypr-monitor-mode)
+-- Also available: require("modules.monitorsetups.laptoponly")
+local monitorModeFile = io.open(os.getenv("HOME") .. "/.cache/hypr-monitor-mode", "r")
+if monitorModeFile then
+	monitorModeFile:close()
+	require("modules.monitorsetups.anderen")
+else
+	require("modules.monitorsetups.thuis")
+end

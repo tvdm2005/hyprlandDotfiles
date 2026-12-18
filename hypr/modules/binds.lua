@@ -3,7 +3,7 @@ local mainMod = "SUPER"
 local terminal = "kitty"
 local fileManager = "dolphin"
 local menu = "noctalia msg panel-toggle launcher"
-local browser = "brave"
+local browser = "zen-browser"
 local lock = "noctalia msg session lock"
 local discord = "discord"
 
@@ -44,13 +44,22 @@ hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures
 -- Screenshot entire monitor
 hl.bind("Print", hl.dsp.exec_cmd("hyprshot -m output -o ~/Pictures/Screenshots"))
 
+-- Mode toggles: flip a flag file in ~/.cache and reload.
+-- With a label, shows "<label>: on/off" afterwards.
+local function toggle(file, label)
+	local cmd = "f=~/.cache/" .. file .. "; if [ -e $f ]; then rm $f; s=off; else touch $f; s=on; fi; hyprctl reload"
+	if label then
+		cmd = cmd .. "; hyprctl notify -1 2000 0 \"" .. label .. ": $s\""
+	end
+	return hl.dsp.exec_cmd(cmd)
+end
+
 -- Toggle mirroring eDP-1 onto HDMI-A-3 (see modules/monitors.lua)
-hl.bind(
-	mainMod .. " + P",
-	hl.dsp.exec_cmd(
-		"f=~/.cache/hypr-mirror-hdmi; if [ -e $f ]; then rm $f; else touch $f; fi; hyprctl reload"
-	)
-)
+hl.bind(mainMod .. " + P", toggle("hypr-mirror-hdmi", "Mirror HDMI"))
+-- Toggle which monitor setup's workspace rules apply (see modules/monitors.lua)
+hl.bind(mainMod .. " + SHIFT + P", toggle("hypr-monitor-mode", "Monitor mode"))
+-- Toggle keyboard: intl with dead keys / without (see modules/input.lua)
+hl.bind(mainMod .. " + SHIFT + SPACE", toggle("hypr-dead-keys"))
 
 -- still left to sort and comment.
 
@@ -65,14 +74,14 @@ hl.bind(
 for i = 1, 10 do
 	local key = i % 10 -- 10 maps to key 0
 	hl.bind(mainMod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+	hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = true }))
 end
 
 -- Switch workspaces with mainMod + F1..F10
 -- Move active window to a workspace with mainMod + SHIFT + F1..F10
 for i = 1, 12 do
 	hl.bind(mainMod .. " + F" .. i, hl.dsp.focus({ workspace = i + 10 }))
-	hl.bind(mainMod .. " + SHIFT + F" .. i, hl.dsp.window.move({ workspace = i + 10 }))
+	hl.bind(mainMod .. " + SHIFT + F" .. i, hl.dsp.window.move({ workspace = i + 10, follow = true }))
 end
 
 -- Example special workspace (scratchpad)

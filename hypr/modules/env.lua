@@ -1,3 +1,6 @@
 hl.env("VISUAL", "nvim")
 hl.env("EDITOR", "nvim")
-hl.env("browser", "brave")
+hl.env("browser", "zen-browser")
+hl.env("MOZ_ENABLE_WAYLAND", "1")
+hl.env("_JAVA_AWT_WM_NONREPARENTING", "1")
+hl.env("XDG_BACKEND", "wayland")

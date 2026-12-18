@@ -1,10 +1,9 @@
 hl.config({
 	input = {
 		kb_layout = "us",
-		-- dead keys (Dutch)
-		kb_variant = "intl",
-		-- no dead keys (english/programming)
-		-- kb_variant = "",
+		-- SUPER+SHIFT+SPACE toggles ~/.cache/hypr-dead-keys:
+		-- flag on = "intl" (dead keys, Dutch), off = "" (no dead keys, programming)
+		kb_variant = io.open(os.getenv("HOME") .. "/.cache/hypr-dead-keys", "r") and "intl" or "",
 		kb_model = "",
 		kb_rules = "",
 		kb_options = "caps:swapescape",
